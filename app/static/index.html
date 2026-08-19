@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Wars - AI App Creation Arena</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="cyberpunk-theme">
+    <!-- Background Animated Particles / Grid -->
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <div class="brand-text">
+                <span class="logo-main">PROMPT<span class="logo-highlight">WARS</span></span>
+                <span class="logo-sub">ANTIGRAVITY ENGINE</span>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <button class="nav-btn active" data-tab="arena"><i class="fa-solid fa-swords"></i> 1v1 Battle Arena</button>
+            <button class="nav-btn" data-tab="studio"><i class="fa-solid fa-wand-magic-sparkles"></i> Antigravity Studio</button>
+            <button class="nav-btn" data-tab="powerup"><i class="fa-solid fa-rocket"></i> Prompt Power-Up Lab</button>
+            <button class="nav-btn" data-tab="leaderboard"><i class="fa-solid fa-trophy"></i> Hall of Fame</button>
+        </nav>
+
+        <div class="nav-status">
+            <span class="status-indicator online"></span>
+            <span class="status-text">AI ENGINE ONLINE</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+
+        <!-- VIEW 1: 1v1 PROMPT BATTLE ARENA -->
+        <section id="view-arena" class="tab-view active">
+            <div class="hero-banner">
+                <div class="hero-tag"><i class="fa-solid fa-fire-flame-curved"></i> LIVE PROMPT DUEL ARENA</div>
+                <h1>Pitting Prompts Against Each Other in Real-Time App Synthesis</h1>
+                <p>Submit two competing prompts or select a battle preset. Watch the Antigravity engine generate live running web apps side by side while the AI Referee scores aesthetics, logic, and efficiency.</p>
+            </div>
+
+            <!-- Challenge Presets Bar -->
+            <div class="card presets-card">
+                <div class="presets-header">
+                    <h3><i class="fa-solid fa-gamepad"></i> Quick Battle Presets</h3>
+                    <span class="hint-text">Click to load preset combatant prompts</span>
+                </div>
+                <div id="presetsContainer" class="presets-grid">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- 1v1 Duel Arena Input Panel -->
+            <div class="battle-duo-container">
+                <!-- Combatant A -->
+                <div class="card combatant-card combatant-a">
+                    <div class="combatant-header">
+                        <span class="combatant-tag tag-a"><i class="fa-solid fa-user-ninja"></i> COMBATANT ALPHA</span>
+                        <input type="text" id="combatantAName" class="name-input" value="Challenger Alpha" placeholder="Combatant Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Prompt Directive A:</label>
+                        <textarea id="promptA" rows="4" class="prompt-textarea" placeholder="Enter Prompt A (e.g. Build a cyberpunk analytics dashboard with neon graphs and real-time telemetry log...)">Build a cyberpunk analytics dashboard with glowing neon metrics, real-time graphs, and animated log feed</textarea>
+                    </div>
+                    <div class="prompt-actions">
+                        <button class="btn btn-sm btn-powerup" onclick="applyPowerupToPrompt('A')"><i class="fa-solid fa-wand-magic"></i> Power-Up</button>
+                        <span class="word-count" id="countA">14 words</span>
+                    </div>
+                </div>
+
+                <!-- VS Badge & Controls -->
+                <div class="vs-divider">
+                    <div class="vs-circle">VS</div>
+                    <button class="btn btn-primary btn-fight" id="startBattleBtn">
+                        <i class="fa-solid fa-swords"></i> EXECUTE DUEL
+                    </button>
+                </div>
+
+                <!-- Combatant B -->
+                <div class="card combatant-card combatant-b">
+                    <div class="combatant-header">
+                        <span class="combatant-tag tag-b"><i class="fa-solid fa-robot"></i> COMBATANT BETA</span>
+                        <input type="text" id="combatantBName" class="name-input" value="Challenger Beta" placeholder="Combatant Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Prompt Directive B:</label>
+                        <textarea id="promptB" rows="4" class="prompt-textarea" placeholder="Enter Prompt B (e.g. Create a visual interactive audio synthesizer widget with frequency sliders and waveform visualizer...)">Build a futuristic audio synthesizer widget with frequency controls, waveform visualizer canvas, and audio play controls</textarea>
+                    </div>
+                    <div class="prompt-actions">
+                        <button class="btn btn-sm btn-powerup" onclick="applyPowerupToPrompt('B')"><i class="fa-solid fa-wand-magic"></i> Power-Up</button>
+                        <span class="word-count" id="countB">15 words</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Battle Results Display Section (Hidden initially) -->
+            <div id="battleResultsSection" class="battle-results-wrapper hidden">
+                <!-- Referee Verdict Banner -->
+                <div class="card referee-card">
+                    <div class="referee-header">
+                        <div class="referee-badge"><i class="fa-solid fa-scale-balanced"></i> AI REFEREE VERDICT</div>
+                        <div class="winner-announcement" id="winnerBadge">VICTORY FOR ALPHA</div>
+                    </div>
+                    <p class="referee-text" id="refereeVerdictText">Awaiting battle evaluation...</p>
+                </div>
+
+                <!-- Split Live Sandbox Preview -->
+                <div class="duo-sandbox-container">
+                    <!-- Sandbox A -->
+                    <div class="card sandbox-card">
+                        <div class="sandbox-header">
+                            <div class="sandbox-title">
+                                <span class="dot dot-a"></span>
+                                <h4 id="titleA">App Alpha Preview</h4>
+                            </div>
+                            <span class="score-pill pill-a" id="scorePillA">92.5 PTS</span>
+                        </div>
+                        <div class="sandbox-frame-wrapper">
+                            <iframe id="iframeA" class="sandbox-iframe" src="about:blank"></iframe>
+                        </div>
+                        <!-- Score breakdown radar / bars -->
+                        <div class="score-breakdown" id="breakdownA"></div>
+                    </div>
+
+                    <!-- Sandbox B -->
+                    <div class="card sandbox-card">
+                        <div class="sandbox-header">
+                            <div class="sandbox-title">
+                                <span class="dot dot-b"></span>
+                                <h4 id="titleB">App Beta Preview</h4>
+                            </div>
+                            <span class="score-pill pill-b" id="scorePillB">88.4 PTS</span>
+                        </div>
+                        <div class="sandbox-frame-wrapper">
+                            <iframe id="iframeB" class="sandbox-iframe" src="about:blank"></iframe>
+                        </div>
+                        <!-- Score breakdown radar / bars -->
+                        <div class="score-breakdown" id="breakdownB"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: ANTIGRAVITY STUDIO (App Creator Sandbox) -->
+        <section id="view-studio" class="tab-view">
+            <div class="hero-banner">
+                <div class="hero-tag"><i class="fa-solid fa-cube"></i> SINGLE PROMPT APP CREATOR</div>
+                <h1>Turn Prompts into Complete Web Apps Instantly</h1>
+                <p>Harness the power of Antigravity AI to generate standalone dynamic HTML, CSS, and JS web applications. Inspect source code, customize themes, and export ready-to-run projects.</p>
+            </div>
+
+            <div class="studio-layout">
+                <!-- Left Input Controls -->
+                <div class="card studio-controls-card">
+                    <h3><i class="fa-solid fa-sliders"></i> App Synthesis Config</h3>
+                    
+                    <div class="form-group margin-top">
+                        <label for="studioPrompt">App Prompt Directive:</label>
+                        <textarea id="studioPrompt" rows="5" class="prompt-textarea" placeholder="Describe the application or product you want to build (e.g. Build a futuristic drag-and-drop Kanban task board with holographic tags and status stats...)">Build a holographic Kanban task board with glassmorphism cards, priority tags, and animated status stats</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Design Theme Preset:</label>
+                        <select id="studioTheme" class="custom-select">
+                            <option value="cyberpunk">Cyberpunk Neon (#00ffcc & #ff0055)</option>
+                            <option value="glassmorphism">Glassmorphism Dark (#818cf8 & #c084fc)</option>
+                            <option value="synthwave">Retro Synthwave (#ff007f & #00f0ff)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Antigravity Power-Up Modifiers:</label>
+                        <div class="powerup-checkboxes">
+                            <label><input type="checkbox" value="design_system" checked> Design System Injector</label>
+                            <label><input type="checkbox" value="micro_animations" checked> Micro-Animations</label>
+                            <label><input type="checkbox" value="anti_mvp" checked> Anti-MVP Detail Enhancer</label>
+                            <label><input type="checkbox" value="interactivity" checked> Stateful Interactivity</label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-block margin-top" id="generateStudioAppBtn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> SYNTHESIZE APP
+                    </button>
+                </div>
+
+                <!-- Right Live Workbench & Code Inspector -->
+                <div class="card studio-preview-card">
+                    <div class="preview-tabs">
+                        <button class="tab-btn active" data-tab="preview"><i class="fa-solid fa-desktop"></i> Live Sandbox Preview</button>
+                        <button class="tab-btn" data-tab="code-html"><i class="fa-brands fa-html5"></i> HTML</button>
+                        <button class="tab-btn" data-tab="code-css"><i class="fa-brands fa-css3-alt"></i> CSS</button>
+                        <button class="tab-btn" data-tab="code-js"><i class="fa-brands fa-square-js"></i> JavaScript</button>
+                        <div class="preview-actions">
+                            <button class="btn btn-sm btn-secondary" id="downloadAppBtn" title="Download standalone HTML file"><i class="fa-solid fa-download"></i> Export</button>
+                        </div>
+                    </div>
+
+                    <!-- Sandbox View -->
+                    <div id="studioTabPreview" class="studio-tab-content active">
+                        <iframe id="studioIframe" class="sandbox-iframe studio-iframe" src="about:blank"></iframe>
+                    </div>
+
+                    <!-- HTML Code View -->
+                    <div id="studioTabCodeHtml" class="studio-tab-content">
+                        <pre class="code-block"><code id="codeHtmlView">&lt;!-- Code will appear here --&gt;</code></pre>
+                    </div>
+
+                    <!-- CSS Code View -->
+                    <div id="studioTabCodeCss" class="studio-tab-content">
+                        <pre class="code-block"><code id="codeCssView">/* Code will appear here */</code></pre>
+                    </div>
+
+                    <!-- JS Code View -->
+                    <div id="studioTabCodeJs" class="studio-tab-content">
+                        <pre class="code-block"><code id="codeJsView">// Code will appear here</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: PROMPT POWER-UP OPTIMIZER LAB -->
+        <section id="view-powerup" class="tab-view">
+            <div class="hero-banner">
+                <div class="hero-tag"><i class="fa-solid fa-rocket"></i> PROMPT OPTIMIZER LAB</div>
+                <h1>Supercharge Your Prompts with Antigravity Modifiers</h1>
+                <p>Transform raw, vague prompts into high-power prompt directives that produce stunning, production-ready web apps.</p>
+            </div>
+
+            <div class="optimizer-grid">
+                <!-- Raw Input -->
+                <div class="card">
+                    <h3><i class="fa-solid fa-pencil"></i> Raw Input Prompt</h3>
+                    <div class="form-group margin-top">
+                        <textarea id="optInputPrompt" rows="6" class="prompt-textarea" placeholder="Type a simple prompt (e.g., 'Make a audio synth')">Make an audio synthesizer web app</textarea>
+                    </div>
+                    <button class="btn btn-primary" id="runOptimizeBtn">
+                        <i class="fa-solid fa-bolt"></i> OPTIMIZE PROMPT
+                    </button>
+                </div>
+
+                <!-- Enhanced Output -->
+                <div class="card">
+                    <div class="header-with-badge">
+                        <h3><i class="fa-solid fa-atom"></i> Enhanced Antigravity Prompt</h3>
+                        <span class="power-meter" id="optPowerLevel">POWER LEVEL: 95</span>
+                    </div>
+                    <div class="form-group margin-top">
+                        <textarea id="optOutputPrompt" rows="6" class="prompt-textarea readonly" readonly placeholder="Optimized prompt will appear here..."></textarea>
+                    </div>
+                    <div class="actions-row">
+                        <button class="btn btn-secondary" onclick="copyOptimizedPrompt()"><i class="fa-solid fa-copy"></i> Copy Prompt</button>
+                        <button class="btn btn-primary" onclick="sendOptimizedToStudio()"><i class="fa-solid fa-rocket"></i> Send to Studio</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: LEADERBOARD / HALL OF FAME -->
+        <section id="view-leaderboard" class="tab-view">
+            <div class="hero-banner">
+                <div class="hero-tag"><i class="fa-solid fa-trophy"></i> GLOBAL LEADERBOARD</div>
+                <h1>Prompt Engineering Hall of Fame</h1>
+                <p>Explore top-performing battle prompts, score benchmarks, and winning app creations generated by the community.</p>
+            </div>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th># Rank</th>
+                                <th>Engineer</th>
+                                <th>Synthesized App Title</th>
+                                <th>Prompt Directive</th>
+                                <th>Score</th>
+                                <th>Badge</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-text">
+            <span><i class="fa-solid fa-bolt"></i> PROMPT WARS &copy; 2026</span>
+            <span class="footer-divider">•</span>
+            <span>Powered by Antigravity AI Engine</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/app.js"></script>
+    <script src="/js/arena.js"></script>
+    <script src="/js/studio.js"></script>
+</body>
+</html>
